@@ -64,6 +64,7 @@ void Game::render()
 
     case INGAME:
 
+        board->render();
 
         break;
 
@@ -88,7 +89,8 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             std::cout << "Creating Server." << std::endl;
             server = std::make_unique<Server>();
             server->init();
-            server->run();
+            std::thread server_thread([&] {server->run(); });
+            server_thread.detach();
         }
 
         else if (join_text.getText()->getGlobalBounds().contains(sf::Vector2f(event->position)))
@@ -97,8 +99,8 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             std::cout << "Attempting to connect to server." << std::endl;
             client = std::make_unique<Client>();
             client->connect();
-            client->run();
-            
+            std::thread client_thread([&] {client->run(); });
+            client_thread.detach();
         }
 
 
@@ -106,6 +108,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 
     case INGAME:
 
+        board->mouseButtonPressed(event);
 
         break;
 
@@ -127,6 +130,7 @@ void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)
 
     case INGAME:
 
+        board->mouseButtonReleased(event);
 
         break;
 
@@ -186,6 +190,7 @@ void Game::mouseMoved(const sf::Event::MouseMoved* event)
 
     case INGAME:
 
+        board->mouseMoved(event);
 
         break;
 

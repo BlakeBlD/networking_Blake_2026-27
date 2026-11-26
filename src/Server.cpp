@@ -20,6 +20,7 @@ void Server::init()
 void Server::run()
 {
 	std::thread input_thread([&] {input(); });
+	input_thread.detach();
 
 	while(running)
 	{
